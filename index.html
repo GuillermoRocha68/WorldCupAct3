@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mr. Rocha’s English Class: Unit 12 Activity 3 Toward B2</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js for graphs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- html2pdf for PDF generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+            color: #1f2937;
+        }
+        .step {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        .step.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .correct-answer { background-color: #d1fae5 !important; border-color: #10b981 !important; color: #065f46 !important; }
+        .incorrect-answer { background-color: #fee2e2 !important; border-color: #ef4444 !important; color: #991b1b !important; }
+        select:disabled, input:disabled { cursor: not-allowed; opacity: 0.9; }
+        
+        /* Custom styles for the generated PDF */
+        #pdf-container {
+            display: none; 
+            font-family: 'Inter', sans-serif;
+            color: #333;
+        }
+    </style>
+</head>
+<body class="min-h-screen py-8 px-4 sm:px-8">
+
+    <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden">
+        
+        <!-- Header & Progress Bar -->
+        <div class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white p-6 relative">
+            <h1 class="text-2xl sm:text-3xl font-bold text-center">Mr. Rocha’s English Class</h1>
+            <p class="text-center text-blue-100 mt-1">Unit 12 Activity 3: Toward B2</p>
+            
+            <div class="mt-6 bg-blue-900/50 rounded-full h-3 w-full overflow-hidden">
+                <div id="progress-bar" class="bg-yellow-400 h-full transition-all duration-500 ease-out" style="width: 16%;"></div>
+            </div>
+            <p id="progress-text" class="text-xs text-right mt-1 font-semibold text-blue-200">Start</p>
+        </div>
+
+        <div class="p-6 sm:p-10">
+            
+            <!-- Step 0: Intro & Details -->
+            <div id="step-0" class="step active space-y-6">
+                <div class="text-center mb-8">
+                    <!-- Image inclusion as requested -->
+                    <img src="rocha1.jpg" onerror="this.src='https://ui-avatars.com/api/?name=Mr+Rocha&background=0D8ABC&color=fff&size=150'; this.onerror=null;" alt="Mr. Rocha" class="w-32 h-32 rounded-full mx-auto object-cover border-4 border-indigo-500 shadow-md mb-4">
+                    <h2 class="text-xl font-semibold">Welcome to Activity 3!</h2>
+                    <p class="text-gray-600 mt-2">Please enter your details to begin the interactive worksheet.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                        <input type="text" id="student-name" class="w-full border-2 border-gray-300 rounded-lg p-3 focus:outline-none focus:border-indigo-500 transition-colors" placeholder="Type your name here...">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Date</label>
+                        <input type="date" id="student-date" class="w-full border-2 border-gray-300 rounded-lg p-3 focus:outline-none focus:border-indigo-500 transition-colors">
+                    </div>
+                </div>
+
+                <div class="flex justify-end mt-8">
+                    <button onclick="nextStep(1)" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-8 rounded-lg shadow-lg transition-transform transform hover:-translate-y-1">Start Activities <i class="fa-solid fa-arrow-right ml-2"></i></button>
+                </div>
+            </div>
+
+            <!-- Step 1: Activity 1 -->
+            <div id="step-1" class="step space-y-6">
+                <h2 class="text-2xl font-bold text-indigo-700 border-b-2 border-indigo-100 pb-2">Activity 1: Reading Comprehension</h2>
+                <div class="bg-indigo-50 p-4 rounded-lg border border-indigo-100">
+                    <p class="text-sm text-indigo-800"><strong>Instructions:</strong> You are going to read about someone travelling abroad for the first time. Six sentences have been removed from the text. Choose from the sentences (A-G) the one that fits each gap (1-6). There is one extra sentence.</p>
+                </div>
+
+                <div class="text-gray-800 leading-relaxed space-y-4 bg-gray-50 p-6 rounded-xl shadow-inner text-justify">
+                    <p>I've never really enjoyed travelling very much. The idea of leaving the comfort of my own bed to sleep somewhere else has never appealed to me. And when you add in things like the food and not being understood, the thought of leaving my hometown fills me with terror. I did go away on a school trip once, when I was eight, for two nights.</p>
+                    <p>My mother tells me I quite enjoyed the experience. 
+                        <select id="a1-q1" data-correct="G" class="act1 border-2 border-gray-300 rounded p-1 text-sm bg-white font-bold text-indigo-700 cursor-pointer">
+                            <option value="">[Select 1]</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option>
+                        </select> 
+                        There must be a reason why I can't remember anything positive about it. So for 28 years I'd managed to lead a life that kept me happily at home. A few nights in hotels for work had been the worst I'd had to go through. Then, one day, my boss called me in. He shook my hand. He was smiling from one ear to the other.</p>
+                    <p>
+                        <select id="a1-q2" data-correct="F" class="act1 border-2 border-gray-300 rounded p-1 text-sm bg-white font-bold text-indigo-700 cursor-pointer">
+                            <option value="">[Select 2]</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option>
+                        </select> 
+                        'Paul!' he announced. 'You've been promoted.' I should have been happy, I suppose, but something in the back of my mind was telling me this wasn't 100 percent good news. 
+                        <select id="a1-q3" data-correct="A" class="act1 border-2 border-gray-300 rounded p-1 text-sm bg-white font-bold text-indigo-700 cursor-pointer">
+                            <option value="">[Select 3]</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option>
+                        </select> 
+                        'Of course, you'll need extra training. I've booked you on a course at head office in Linz. Your flight's on Monday.'</p>
+                    <p>I started to feel dizzy. I had to hold on to the table to stop myself from falling. My boss patted me on the back. 'Great news, eh?' he smiled. Then he left the room. So that was it. Just when my professional life had got better, the rest of my life was over. No one had ever survived an aeroplane flight, had they? 
+                        <select id="a1-q4" data-correct="B" class="act1 border-2 border-gray-300 rounded p-1 text-sm bg-white font-bold text-indigo-700 cursor-pointer">
+                            <option value="">[Select 4]</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option>
+                        </select> 
+                        I wasn't so sure. I spent the weekend making my final farewells as Monday morning got closer.</p>
+                    <p>
+                        <select id="a1-q5" data-correct="D" class="act1 border-2 border-gray-300 rounded p-1 text-sm bg-white font-bold text-indigo-700 cursor-pointer">
+                            <option value="">[Select 5]</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option>
+                        </select> 
+                        Before I knew it, my taxi had left me at the airport. Somehow I made my way to the check-in desk. I lifted my suitcase onto the conveyor belt and walked through airport security to the lounge. I have no idea how I knew what to do. I guess that because I'd seen it so many times in films, it was programmed into my mind.</p>
+                    <p>The flight was only two hours. 
+                        <select id="a1-q6" data-correct="C" class="act1 border-2 border-gray-300 rounded p-1 text-sm bg-white font-bold text-indigo-700 cursor-pointer">
+                            <option value="">[Select 6]</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option>
+                        </select> 
+                        I tried to read a book, but I couldn't. I tried listening to my MP3 player - I'd chosen some relaxing music especially- but it sounded like it was being played by an orchestra of three-year-olds.</p>
+                    <p>Every sound the plane made sent my imagination spinning out of control. Was that the sound of the wing falling off? Was that a bird being sucked through an engine? Was that the noise of wheels hitting the runway? Yes, it was. We had landed. Somehow we'd arrived. I wanted to grab my fellow travellers and celebrate the fact that we were still alive, but they were all busy getting their luggage from the overhead lockers. So I celebrated on my own. But then I remembered: unless I wanted to spend the rest of my life in Austria, I still had to fly back!</p>
+                </div>
+
+                <div class="bg-white border-2 border-gray-200 rounded-lg p-4 shadow-sm">
+                    <h3 class="font-bold text-gray-700 mb-2">Options:</h3>
+                    <ul class="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm text-gray-600">
+                        <li><strong>A.</strong> What wasn't right about this?</li>
+                        <li><strong>B.</strong> My family and friends tried to assure me that of course they had.</li>
+                        <li><strong>C.</strong> I thought that it was never going to end.</li>
+                        <li><strong>D.</strong> And then the day I had been dreading arrived.</li>
+                        <li><strong>E.</strong> Would I ever see my wife again?</li>
+                        <li><strong>F.</strong> It wasn't long before I found out why.</li>
+                        <li><strong>G.</strong> That certainly isn't what my memory tells me.</li>
+                    </ul>
+                </div>
+
+                <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mt-8">
+                    <button onclick="prevStep(0)" class="w-full sm:w-auto bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-6 rounded"><i class="fa-solid fa-arrow-left mr-2"></i> Back</button>
+                    <button id="btn-check-1" onclick="checkAnswers('act1', 'btn-check-1')" class="w-full sm:w-auto bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-2 px-6 rounded shadow"><i class="fa-solid fa-check-circle mr-2"></i> Check Answers</button>
+                    <button onclick="nextStep(2)" class="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-6 rounded shadow">Next Activity <i class="fa-solid fa-arrow-right ml-2"></i></button>
+                </div>
+            </div>
+
+            <!-- Step 2: Activity 2 -->
+            <div id="step-2" class="step space-y-6">
+                <h2 class="text-2xl font-bold text-indigo-700 border-b-2 border-indigo-100 pb-2">Activity 2: Vocabulary</h2>
+                <div class="bg-indigo-50 p-4 rounded-lg border border-indigo-100">
+                    <p class="text-sm text-indigo-800"><strong>Instructions:</strong> Complete the sentences with the words/phrases in the list. There are four extra words/phrases.</p>
+                    <div class="mt-3 flex flex-wrap gap-2 text-sm font-semibold text-gray-700">
+                        <span class="bg-white px-2 py-1 rounded border">survived</span>
+                        <span class="bg-white px-2 py-1 rounded border">afraid</span>
+                        <span class="bg-white px-2 py-1 rounded border">illogical</span>
+                        <span class="bg-white px-2 py-1 rounded border">figure out</span>
+                        <span class="bg-white px-2 py-1 rounded border">rescued</span>
+                        <span class="bg-white px-2 py-1 rounded border">panicked</span>
+                        <span class="bg-white px-2 py-1 rounded border">informal</span>
+                        <span class="bg-white px-2 py-1 rounded border">dangerous</span>
+                        <span class="bg-white px-2 py-1 rounded border">hang out</span>
+                        <span class="bg-white px-2 py-1 rounded border">run into</span>
+                        <span class="bg-white px-2 py-1 rounded border">coming to</span>
+                        <span class="bg-white px-2 py-1 rounded border">irresponsible</span>
+                        <span class="bg-white px-2 py-1 rounded border">impatient</span>
+                        <span class="bg-white px-2 py-1 rounded border">made up</span>
+                    </div>
+                </div>
+
+                <div class="space-y-4" id="act2-container">
+                    <!-- Dynamic Vocab Sentences injected via JS -->
+                </div>
+
+                <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mt-8">
+                    <button onclick="prevStep(1)" class="w-full sm:w-auto bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-6 rounded"><i class="fa-solid fa-arrow-left mr-2"></i> Back</button>
+                    <button id="btn-check-2" onclick="checkAnswers('act2', 'btn-check-2')" class="w-full sm:w-auto bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-2 px-6 rounded shadow"><i class="fa-solid fa-check-circle mr-2"></i> Check Answers</button>
+                    <button onclick="nextStep(3)" class="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-6 rounded shadow">Next Activity <i class="fa-solid fa-arrow-right ml-2"></i></button>
+                </div>
+            </div>
+
+            <!-- Step 3: Activity 3 -->
+            <div id="step-3" class="step space-y-6">
+                <h2 class="text-2xl font-bold text-indigo-700 border-b-2 border-indigo-100 pb-2">Activity 3: Grammar</h2>
+                <div class="bg-indigo-50 p-4 rounded-lg border border-indigo-100">
+                    <p class="text-sm text-indigo-800"><strong>Instructions:</strong> Complete the sentences with the words/phrases in the list. There are two extra words/phrases.</p>
+                    <div class="mt-3 flex flex-wrap gap-2 text-sm font-semibold text-gray-700">
+                        <span class="bg-white px-2 py-1 rounded border">I wish</span>
+                        <span class="bg-white px-2 py-1 rounded border">if</span>
+                        <span class="bg-white px-2 py-1 rounded border">only</span>
+                        <span class="bg-white px-2 py-1 rounded border">such</span>
+                        <span class="bg-white px-2 py-1 rounded border">feel like</span>
+                        <span class="bg-white px-2 py-1 rounded border">afford</span>
+                        <span class="bg-white px-2 py-1 rounded border">so</span>
+                        <span class="bg-white px-2 py-1 rounded border">in order to</span>
+                    </div>
+                </div>
+
+                <div class="space-y-4" id="act3-container">
+                    <!-- Dynamic Grammar Sentences injected via JS -->
+                </div>
+
+                <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mt-8">
+                    <button onclick="prevStep(2)" class="w-full sm:w-auto bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-6 rounded"><i class="fa-solid fa-arrow-left mr-2"></i> Back</button>
+                    <button id="btn-check-3" onclick="checkAnswers('act3', 'btn-check-3')" class="w-full sm:w-auto bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-2 px-6 rounded shadow"><i class="fa-solid fa-check-circle mr-2"></i> Check Answers</button>
+                    <button onclick="nextStep(4)" class="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-6 rounded shadow">Next Activity <i class="fa-solid fa-arrow-right ml-2"></i></button>
+                </div>
+            </div>
+
+            <!-- Step 4: Activity 4 (TOEFL) -->
+            <div id="step-4" class="step space-y-6">
+                <h2 class="text-2xl font-bold text-indigo-700 border-b-2 border-indigo-100 pb-2">Activity 4: TOEFL Preparation (Famous Firsts)</h2>
+                <div class="bg-indigo-50 p-4 rounded-lg border border-indigo-100">
+                    <p class="text-sm text-indigo-800"><strong>Instructions:</strong> Identify the mistake in each sentence by selecting the incorrect underlined part.</p>
+                </div>
+
+                <div class="space-y-8" id="act4-container">
+                    <!-- Dynamic TOEFL Sentences injected via JS -->
+                </div>
+
+                <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mt-8">
+                    <button onclick="prevStep(3)" class="w-full sm:w-auto bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-6 rounded"><i class="fa-solid fa-arrow-left mr-2"></i> Back</button>
+                    <button id="btn-check-4" onclick="checkAnswers('act4', 'btn-check-4')" class="w-full sm:w-auto bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-2 px-6 rounded shadow"><i class="fa-solid fa-check-circle mr-2"></i> Check Answers</button>
+                    <button onclick="submitWorksheet()" class="w-full sm:w-auto bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-8 rounded shadow-lg transition-transform transform hover:-translate-y-1"><i class="fa-solid fa-paper-plane mr-2"></i> Submit Worksheet</button>
+                </div>
+            </div>
+
+            <!-- Step 5: Results -->
+            <div id="step-5" class="step space-y-8">
+                <div class="text-center">
+                    <h2 class="text-3xl font-extrabold text-gray-800" id="result-greeting">Great Job!</h2>
+                    <p class="text-gray-600 mt-2">Here are your final results and recommendations.</p>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg border-2 border-green-100 p-6 sm:p-8">
+                    <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+                        <div class="w-full md:w-1/2">
+                            <canvas id="resultsChart"></canvas>
+                        </div>
+                        <div class="w-full md:w-1/2 text-center md:text-left space-y-4">
+                            <div class="text-5xl font-black text-indigo-600" id="final-score">0%</div>
+                            <h3 class="text-xl font-bold text-gray-800" id="feedback-title">Feedback</h3>
+                            <div id="feedback-text" class="text-gray-600">...</div>
+                            <div class="pt-4 mt-4 border-t border-gray-200">
+                                <p class="text-sm font-semibold text-gray-700"><i class="fa-solid fa-user-graduate text-indigo-500 mr-2"></i> Name: <span id="res-name" class="font-normal"></span></p>
+                                <p class="text-sm font-semibold text-gray-700"><i class="fa-solid fa-calendar-day text-indigo-500 mr-2"></i> Date: <span id="res-date" class="font-normal"></span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Detailed UI Table Review -->
+                <div class="bg-white rounded-xl shadow-lg border-2 border-indigo-100 p-6 sm:p-8">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6 border-b pb-2">Your Answers Review</h3>
+                    <div id="detailed-results-ui" class="space-y-8">
+                        <!-- Injected via JS -->
+                    </div>
+                </div>
+
+                <div class="bg-blue-50 border-l-4 border-blue-500 p-4 rounded-r shadow-sm">
+                    <p class="text-blue-800 font-bold"><i class="fa-brands fa-whatsapp mr-2 text-green-500 text-xl"></i> Instructions for Credit:</p>
+                    <p class="text-sm text-blue-900 mt-1">Please download your PDF report below and send it via WhatsApp to Mr. Rocha to get credit: <strong>33-3497-1997</strong>.</p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row justify-center gap-4 mt-8">
+                    <button id="btn-download-pdf" onclick="generatePDF()" class="bg-red-500 hover:bg-red-600 text-white font-bold py-4 px-10 rounded-full shadow-xl transition-all transform hover:scale-105 flex items-center text-lg">
+                        <i class="fa-solid fa-file-pdf mr-3 text-2xl"></i> Download PDF Report
+                    </button>
+                    <button onclick="window.location.reload()" class="bg-gray-600 hover:bg-gray-700 text-white font-bold py-4 px-10 rounded-full shadow-xl transition-all transform hover:scale-105 flex items-center text-lg">
+                        <i class="fa-solid fa-rotate-left mr-3 text-2xl"></i> Do Again
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Hidden Container for PDF Generation -->
+    <div id="pdf-wrapper" style="display:none;">
+        <div id="pdf-content" style="width: 800px; padding: 40px; background: white; color: #1f2937;">
+            <!-- Generated Dynamically by JS -->
+        </div>
+    </div>
+
+    <script>
+        // Data Configuration
+        const vocabWords = ["survived", "afraid", "illogical", "figure out", "rescued", "panicked", "informal", "dangerous", "hang out", "run into", "coming to", "irresponsible", "impatient", "made up"];
+        
+        const act2Data = [
+            { text: "After she hit her head, she slowly started ________.", answer: "coming to" },
+            { text: "I can't come climbing with you. No way! I'm ________ of heights.", answer: "afraid" },
+            { text: "The firefighter ________ the cat from the tree.", answer: "rescued" },
+            { text: "The show didn't go very well - I ________ when I walked on stage, and then I forgot what I wanted to say.", answer: "panicked" },
+            { text: "Luckily, everyone ________ the plane crash last night.", answer: "survived" },
+            { text: "Don't be so ________. It'll be your turn soon.", answer: "impatient" },
+            { text: "They ________ that story. There is no way that it is true.", answer: "made up" },
+            { text: "I can't ________ the answer to this question. Can you help me?", answer: "figure out" },
+            { text: "It was very ________ of you to go swimming during the storm.", answer: "irresponsible" },
+            { text: "When I'm in town, I often ________ people I know.", answer: "run into" }
+        ];
+
+        const grammarWords = ["I wish", "if", "only", "such", "feel like", "afford", "so", "in order to"];
+        
+        const act3Data = [
+            { text: "It was ________ a loud noise that everybody in the street heard it.", answer: "such" },
+            { text: "He jumped into the lake ________ rescue the boy.", answer: "in order to" },
+            { text: "I don't ________ going swimming. It's too cold.", answer: "feel like" },
+            { text: "He can't ________ to buy that computer game. He owes Tom some money.", answer: "afford" },
+            { text: "Everyone laughs at my hair. If ________ I hadn't dyed it green!", answer: "only" },
+            { text: "________ you'd waited for me. Then this wouldn't have happened.", answer: "I wish" }
+        ];
+
+        const toeflData = [
+            { 
+                sentence: "Amelia Earhart [A]was the first woman [B]to flying [C]solo across [D]the Atlantic Ocean.",
+                parts: [
+                    { letter: "A", text: "was", isCorrect: false },
+                    { letter: "B", text: "to flying", isCorrect: true, correction: "to fly" },
+                    { letter: "C", text: "solo", isCorrect: false },
+                    { letter: "D", text: "the", isCorrect: false }
+                ]
+            },
+            { 
+                sentence: "Neil Armstrong [A]become the first person [B]to walk [C]on the moon [D]in 1969.",
+                parts: [
+                    { letter: "A", text: "become", isCorrect: true, correction: "became" },
+                    { letter: "B", text: "to walk", isCorrect: false },
+                    { letter: "C", text: "on", isCorrect: false },
+                    { letter: "D", text: "in", isCorrect: false }
+                ]
+            },
+            { 
+                sentence: "The Wright brothers [A]successfully flew [B]they first airplane [C]in [D]1903.",
+                parts: [
+                    { letter: "A", text: "successfully", isCorrect: false },
+                    { letter: "B", text: "they", isCorrect: true, correction: "their" },
+                    { letter: "C", text: "in", isCorrect: false },
+                    { letter: "D", text: "1903", isCorrect: false }
+                ]
+            },
+            { 
+                sentence: "Marie Curie [A]was [B]a first woman [C]to win a [D]Nobel Prize.",
+                parts: [
+                    { letter: "A", text: "was", isCorrect: false },
+                    { letter: "B", text: "a", isCorrect: true, correction: "the" },
+                    { letter: "C", text: "to win", isCorrect: false },
+                    { letter: "D", text: "Nobel", isCorrect: false }
+                ]
+            },
+            { 
+                sentence: "Yuri Gagarin [A]traveled into space [B]on April 12, 1961, making [C]him the first human in [D]the space.",
+                parts: [
+                    { letter: "A", text: "traveled", isCorrect: false },
+                    { letter: "B", text: "on", isCorrect: false },
+                    { letter: "C", text: "him", isCorrect: false },
+                    { letter: "D", text: "the space", isCorrect: true, correction: "space" }
+                ]
+            },
+            { 
+                sentence: "Roald Amundsen [A]was the first explorer [B]to reached [C]the South Pole [D]in 1911.",
+                parts: [
+                    { letter: "A", text: "was", isCorrect: false },
+                    { letter: "B", text: "to reached", isCorrect: true, correction: "to reach" },
+                    { letter: "C", text: "the", isCorrect: false },
+                    { letter: "D", text: "in", isCorrect: false }
+                ]
+            },
+            { 
+                sentence: "Sir Edmund Hillary and Tenzing Norgay [A]were the first climbers [B]who [C]reach the top of [D]Mount Everest.",
+                parts: [
+                    { letter: "A", text: "were", isCorrect: false },
+                    { letter: "B", text: "who", isCorrect: false },
+                    { letter: "C", text: "reach", isCorrect: true, correction: "reached" },
+                    { letter: "D", text: "Mount", isCorrect: false }
+                ]
+            },
+            { 
+                sentence: "Valentina Tereshkova [A]became the first woman [B]to fly into space, [C]orbiting the Earth 48 [D]time.",
+                parts: [
+                    { letter: "A", text: "became", isCorrect: false },
+                    { letter: "B", text: "to fly", isCorrect: false },
+                    { letter: "C", text: "orbiting", isCorrect: false },
+                    { letter: "D", text: "time", isCorrect: true, correction: "times" }
+                ]
+            },
+            { 
+                sentence: "Alexander Graham Bell [A]invented the first [B]practical telephone and [C]make the first call [D]in 1876.",
+                parts: [
+                    { letter: "A", text: "invented", isCorrect: false },
+                    { letter: "B", text: "practical", isCorrect: false },
+                    { letter: "C", text: "make", isCorrect: true, correction: "made" },
+                    { letter: "D", text: "in", isCorrect: false }
+                ]
+            },
+            { 
+                sentence: "Thomas Edison [A]did not invent the first light bulb, [B]but he [C]created the first one that [D]working well.",
+                parts: [
+                    { letter: "A", text: "did not", isCorrect: false },
+                    { letter: "B", text: "but", isCorrect: false },
+                    { letter: "C", text: "created", isCorrect: false },
+                    { letter: "D", text: "working", isCorrect: true, correction: "worked" }
+                ]
+            },
+            { 
+                sentence: "Charles Babbage [A]is known [B]as the first person [C]to designed a programmable [D]computer.",
+                parts: [
+                    { letter: "A", text: "is known", isCorrect: false },
+                    { letter: "B", text: "as", isCorrect: false },
+                    { letter: "C", text: "to designed", isCorrect: true, correction: "to design" },
+                    { letter: "D", text: "computer", isCorrect: false }
+                ]
+            },
+            { 
+                sentence: "Roger Bannister [A]was the first athlete [B]to run a mile [C]in less than four [D]minute.",
+                parts: [
+                    { letter: "A", text: "was", isCorrect: false },
+                    { letter: "B", text: "to run", isCorrect: false },
+                    { letter: "C", text: "in", isCorrect: false },
+                    { letter: "D", text: "minute", isCorrect: true, correction: "minutes" }
+                ]
+            },
+            { 
+                sentence: "Ferdinand Magellan's expedition [A]was the first [B]to sail [C]all around [D]a world.",
+                parts: [
+                    { letter: "A", text: "was", isCorrect: false },
+                    { letter: "B", text: "to sail", isCorrect: false },
+                    { letter: "C", text: "all around", isCorrect: false },
+                    { letter: "D", text: "a world", isCorrect: true, correction: "the world" }
+                ]
+            },
+            { 
+                sentence: "The first [A]modern Olympic Games [B]was held [C]in Athens, Greece, [D]in 1896.",
+                parts: [
+                    { letter: "A", text: "modern", isCorrect: false },
+                    { letter: "B", text: "was held", isCorrect: true, correction: "were held" },
+                    { letter: "C", text: "in", isCorrect: false },
+                    { letter: "D", text: "in", isCorrect: false }
+                ]
+            },
+            { 
+                sentence: "Sputnik 1 [A]was the first artificial satellite [B]that [C]was send [D]into space.",
+                parts: [
+                    { letter: "A", text: "was", isCorrect: false },
+                    { letter: "B", text: "that", isCorrect: false },
+                    { letter: "C", text: "was send", isCorrect: true, correction: "was sent" },
+                    { letter: "D", text: "into space", isCorrect: false }
+                ]
+            },
+            { 
+                sentence: "The first [A]commercial airplane flight [B]happened in 1914 and [C]it carry [D]only one passenger.",
+                parts: [
+                    { letter: "A", text: "commercial", isCorrect: false },
+                    { letter: "B", text: "happened", isCorrect: false },
+                    { letter: "C", text: "it carry", isCorrect: true, correction: "it carried" },
+                    { letter: "D", text: "only", isCorrect: false }
+                ]
+            },
+            { 
+                sentence: "Ray Tomlinson [A]sent the first email [B]in 1971 to [C]himself, but he [D]didn't remembered the message.",
+                parts: [
+                    { letter: "A", text: "sent", isCorrect: false },
+                    { letter: "B", text: "in", isCorrect: false },
+                    { letter: "C", text: "himself", isCorrect: false },
+                    { letter: "D", text: "didn't remembered", isCorrect: true, correction: "didn't remember" }
+                ]
+            },
+            { 
+                sentence: "Johannes Gutenberg [A]printed the first major book [B]using mass-produced movable type [C]on the [D]15th century.",
+                parts: [
+                    { letter: "A", text: "printed", isCorrect: false },
+                    { letter: "B", text: "using", isCorrect: false },
+                    { letter: "C", text: "on", isCorrect: true, correction: "in" },
+                    { letter: "D", text: "15th", isCorrect: false }
+                ]
+            },
+            { 
+                sentence: "The first [A]FIFA World Cup [B]took place [C]at Uruguay [D]in 1930.",
+                parts: [
+                    { letter: "A", text: "FIFA", isCorrect: false },
+                    { letter: "B", text: "took place", isCorrect: false },
+                    { letter: "C", text: "at", isCorrect: true, correction: "in" },
+                    { letter: "D", text: "in", isCorrect: false }
+                ]
+            },
+            { 
+                sentence: "The first [A]surviving photograph [B]was taken [C]by Joseph Nicéphore Niépce [D]on 1826.",
+                parts: [
+                    { letter: "A", text: "surviving", isCorrect: false },
+                    { letter: "B", text: "was taken", isCorrect: false },
+                    { letter: "C", text: "by", isCorrect: false },
+                    { letter: "D", text: "on", isCorrect: true, correction: "in" }
+                ]
+            }
+        ];
+
+        // State variables
+        let currentStep = 0;
+        const totalSteps = 5;
+        let chartInstance = null;
+        let pdfChartBase64 = "";
+
+        // Tracking scores
+        const scores = {
+            act1: { correct: 0, total: 6, checked: false, answers: [] },
+            act2: { correct: 0, total: 10, checked: false, answers: [] },
+            act3: { correct: 0, total: 6, checked: false, answers: [] },
+            act4: { correct: 0, total: 20, checked: false, answers: [] }
+        };
+
+        // Initialization
+        window.onload = () => {
+            renderAct2();
+            renderAct3();
+            renderAct4();
+            document.getElementById('student-date').valueAsDate = new Date();
+        };
+
+        // UI render functions
+        function renderAct2() {
+            const container = document.getElementById('act2-container');
+            let html = "";
+            let optionsHtml = `<option value="">--Select--</option>`;
+            vocabWords.sort().forEach(w => optionsHtml += `<option value="${w}">${w}</option>`);
+
+            act2Data.forEach((item, index) => {
+                let parts = item.text.split("________");
+                html += `
+                <div class="flex items-center gap-2 p-2 bg-white rounded border border-gray-100 hover:bg-gray-50 transition-colors">
+                    <span class="font-bold text-gray-500 w-6">${index + 1}.</span>
+                    <p class="text-gray-800 flex-1 leading-relaxed">
+                        ${parts[0]}
+                        <select id="a2-q${index}" data-correct="${item.answer}" class="act2 border-b-2 border-indigo-300 mx-1 bg-transparent focus:outline-none focus:border-indigo-600 font-semibold text-indigo-700">
+                            ${optionsHtml}
+                        </select>
+                        ${parts[1]}
+                    </p>
+                </div>`;
+            });
+            container.innerHTML = html;
+        }
+
+        function renderAct3() {
+            const container = document.getElementById('act3-container');
+            let html = "";
+            let optionsHtml = `<option value="">--Select--</option>`;
+            grammarWords.sort().forEach(w => optionsHtml += `<option value="${w}">${w}</option>`);
+
+            act3Data.forEach((item, index) => {
+                let parts = item.text.split("________");
+                html += `
+                <div class="flex items-center gap-2 p-2 bg-white rounded border border-gray-100 hover:bg-gray-50 transition-colors">
+                    <span class="font-bold text-gray-500 w-6">${index + 1}.</span>
+                    <p class="text-gray-800 flex-1 leading-relaxed">
+                        ${parts[0]}
+                        <select id="a3-q${index}" data-correct="${item.answer}" class="act3 border-b-2 border-indigo-300 mx-1 bg-transparent focus:outline-none focus:border-indigo-600 font-semibold text-indigo-700">
+                            ${optionsHtml}
+                        </select>
+                        ${parts[1]}
+                    </p>
+                </div>`;
+            });
+            container.innerHTML = html;
+        }
+
+        function renderAct4() {
+            const container = document.getElementById('act4-container');
+            let html = "";
+            
+            toeflData.forEach((item, index) => {
+                let sentenceHtml = item.sentence;
+                let radioHtml = `<div class="flex flex-wrap gap-4 mt-3 ml-8">`;
+                
+                item.parts.forEach(part => {
+                    // Replace [A]text in sentence with underlined text
+                    sentenceHtml = sentenceHtml.replace(`[${part.letter}]${part.text}`, `<u>${part.text}</u> (${part.letter})`);
+                    
+                    radioHtml += `
+                    <label class="inline-flex items-center cursor-pointer bg-white px-3 py-1.5 rounded-full border border-gray-200 hover:bg-indigo-50 transition-colors shadow-sm">
+                        <input type="radio" name="a4-q${index}" value="${part.letter}" data-correct="${part.isCorrect ? part.letter : ''}" class="act4-radio form-radio text-indigo-600 h-4 w-4">
+                        <span class="ml-2 text-sm font-medium text-gray-700">${part.letter}</span>
+                    </label>`;
+                });
+                radioHtml += `</div>`;
+                
+                // Set the correct answer for the group in a hidden input or data attribute on container
+                let correctLetter = item.parts.find(p => p.isCorrect).letter;
+
+                html += `
+                <div class="bg-gray-50 p-4 rounded-xl border border-gray-200 shadow-sm" id="act4-group-${index}" data-correct="${correctLetter}">
+                    <div class="flex gap-3">
+                        <span class="font-bold text-indigo-600 text-lg">${index + 1}.</span>
+                        <p class="text-gray-800 text-lg leading-relaxed">${sentenceHtml}</p>
+                    </div>
+                    ${radioHtml}
+                    <p id="a4-feedback-${index}" class="hidden mt-2 ml-8 text-sm font-semibold"></p>
+                </div>`;
+            });
+            container.innerHTML = html;
+        }
+
+        // Navigation Logic
+        function updateProgress() {
+            const percentage = ((currentStep) / totalSteps) * 100;
+            document.getElementById('progress-bar').style.width = `${Math.max(16, percentage)}%`;
+            
+            let texts = ["Intro", "Activity 1", "Activity 2", "Activity 3", "Activity 4", "Results"];
+            document.getElementById('progress-text').innerText = texts[currentStep] || "";
+        }
+
+        function nextStep(step) {
+            if(step === 1) {
+                const name = document.getElementById('student-name').value.trim();
+                if(!name) {
+                    alert("Please enter your name to begin.");
+                    return;
+                }
+            }
+            document.querySelectorAll('.step').forEach(el => el.classList.remove('active'));
+            document.getElementById(`step-${step}`).classList.add('active');
+            currentStep = step;
+            updateProgress();
+            window.scrollTo(0,0);
+        }
+
+        function prevStep(step) {
+            document.querySelectorAll('.step').forEach(el => el.classList.remove('active'));
+            document.getElementById(`step-${step}`).classList.add('active');
+            currentStep = step;
+            updateProgress();
+            window.scrollTo(0,0);
+        }
+
+        // Answer Checking Logic
+        function checkAnswers(actClass, btnId) {
+            if(scores[actClass].checked) return; // Already checked
+
+            let correctCount = 0;
+            scores[actClass].answers = [];
+
+            if(actClass === 'act4') {
+                for(let i=0; i<toeflData.length; i++) {
+                    const group = document.getElementById(`act4-group-${i}`);
+                    const correctLetter = group.dataset.correct;
+                    const radios = document.getElementsByName(`a4-q${i}`);
+                    let selected = null;
+                    
+                    radios.forEach(r => {
+                        r.disabled = true;
+                        if(r.checked) selected = r.value;
+                    });
+
+                    scores[actClass].answers.push({
+                        q: toeflData[i].sentence,
+                        user: selected || "Try again. There are not answers.",
+                        correct: correctLetter
+                    });
+
+                    const feedbackEl = document.getElementById(`a4-feedback-${i}`);
+                    feedbackEl.classList.remove('hidden');
+
+                    if(selected === correctLetter) {
+                        correctCount++;
+                        group.classList.add('bg-green-50', 'border-green-300');
+                        feedbackEl.innerHTML = `<i class="fa-solid fa-check text-green-600"></i> Correct!`;
+                        feedbackEl.classList.add('text-green-700');
+                    } else {
+                        group.classList.add('bg-red-50', 'border-red-300');
+                        feedbackEl.innerHTML = `<i class="fa-solid fa-xmark text-red-600"></i> Incorrect. The mistake was (${correctLetter}).`;
+                        feedbackEl.classList.add('text-red-700');
+                    }
+                }
+            } else {
+                const inputs = document.querySelectorAll(`.${actClass}`);
+                inputs.forEach((input, index) => {
+                    const correctAns = input.dataset.correct;
+                    const userAns = input.value.trim();
+                    
+                    scores[actClass].answers.push({
+                        q: `Question ${index + 1}`,
+                        user: userAns || "Try again. There are not answers.",
+                        correct: correctAns
+                    });
+
+                    input.disabled = true;
+                    if(userAns === correctAns) {
+                        correctCount++;
+                        input.classList.add('correct-answer');
+                    } else {
+                        input.classList.add('incorrect-answer');
+                        // Add correct answer tooltip/text
+                        let span = document.createElement('span');
+                        span.className = "text-xs text-green-600 ml-2 font-bold";
+                        span.innerHTML = `✓ ${correctAns}`;
+                        input.parentNode.insertBefore(span, input.nextSibling);
+                    }
+                });
+            }
+
+            scores[actClass].correct = correctCount;
+            scores[actClass].checked = true;
+
+            const btn = document.getElementById(btnId);
+            btn.innerHTML = `<i class="fa-solid fa-lock mr-2"></i> Checked (${correctCount}/${scores[actClass].total})`;
+            btn.classList.remove('bg-yellow-500', 'hover:bg-yellow-600');
+            btn.classList.add('bg-gray-400', 'cursor-not-allowed');
+            btn.disabled = true;
+        }
+
+        // Submission & Results Logic
+        function submitWorksheet() {
+            // Auto check any unchecked activities
+            if(!scores.act1.checked) checkAnswers('act1', 'btn-check-1');
+            if(!scores.act2.checked) checkAnswers('act2', 'btn-check-2');
+            if(!scores.act3.checked) checkAnswers('act3', 'btn-check-3');
+            if(!scores.act4.checked) checkAnswers('act4', 'btn-check-4');
+
+            const name = document.getElementById('student-name').value || "Student";
+            const date = document.getElementById('student-date').value || new Date().toISOString().split('T')[0];
+            
+            document.getElementById('res-name').innerText = name;
+            document.getElementById('res-date').innerText = date;
+
+            let totalCorrect = scores.act1.correct + scores.act2.correct + scores.act3.correct + scores.act4.correct;
+            let totalQuestions = scores.act1.total + scores.act2.total + scores.act3.total + scores.act4.total;
+            let percentage = Math.round((totalCorrect / totalQuestions) * 100);
+
+            document.getElementById('final-score').innerText = `${percentage}%`;
+
+            let feedbackTitle = "";
+            let feedbackText = "";
+            if(percentage >= 90) {
+                feedbackTitle = "Outstanding Work!";
+                feedbackText = "Excellent job! You have a solid grasp of this B2 material. Keep up the amazing effort.";
+                document.getElementById('final-score').classList.add('text-green-600');
+            } else if(percentage >= 70) {
+                feedbackTitle = "Good Effort!";
+                feedbackText = "You did well, but there is still some room for improvement. Review the mistakes to strengthen your skills.";
+                document.getElementById('final-score').classList.add('text-yellow-500');
+            } else {
+                feedbackTitle = "Needs Practice";
+                feedbackText = "Don't worry, these topics can be tricky. Please review the grammar and vocabulary concepts and try similar exercises.";
+                document.getElementById('final-score').classList.add('text-red-500');
+            }
+
+            let recommendations = `
+                <div class="mt-4 bg-indigo-50 p-4 rounded-lg border border-indigo-100 text-left">
+                    <h4 class="font-bold text-indigo-800 mb-2">8 Specific Recommendations:</h4>
+                    <ul class="list-decimal pl-5 space-y-1 text-sm text-indigo-900 font-medium">
+                        <li>Review irregular verbs daily to strengthen past tense usage.</li>
+                        <li>Practice reading English articles to improve comprehension and vocabulary.</li>
+                        <li>Listen to English podcasts to get used to natural speech patterns.</li>
+                        <li>Focus on subject-verb agreement rules, especially in complex sentences.</li>
+                        <li>Use flashcards for new vocabulary words and review them frequently.</li>
+                        <li>Practice identifying parts of speech to help with error recognition.</li>
+                        <li>Write short daily journal entries in English to practice grammar.</li>
+                        <li>Take timed practice quizzes to improve time management for exams.</li>
+                    </ul>
+                </div>
+            `;
+
+            document.getElementById('feedback-title').innerText = feedbackTitle;
+            document.getElementById('feedback-text').innerHTML = `<p class="mb-2">${feedbackText}</p>` + recommendations;
+
+            // Generate detailed UI Table Review
+            let detailedHtml = '';
+            const generateUITable = (title, actData) => {
+                let rows = actData.answers.map(ans => `
+                    <tr class="border-b hover:bg-gray-50 transition-colors">
+                        <td class="p-3 text-sm text-gray-700">${ans.q.replace(/\[[A-D]\]/g, '')}</td>
+                        <td class="p-3 text-sm font-bold ${ans.user === ans.correct ? 'text-green-600' : 'text-red-600'}">${ans.user}</td>
+                        <td class="p-3 text-sm text-green-600 font-bold">${ans.correct}</td>
+                    </tr>
+                `).join('');
+                
+                return `
+                    <div class="mb-6">
+                        <h4 class="font-bold text-indigo-700 mb-3 bg-indigo-50 p-2 rounded">${title} (${actData.correct}/${actData.total})</h4>
+                        <div class="overflow-x-auto rounded-lg border border-gray-200">
+                            <table class="w-full text-left border-collapse min-w-[600px]">
+                                <thead>
+                                    <tr class="bg-gray-100">
+                                        <th class="p-3 w-3/5 text-gray-700 font-semibold">Question / Context</th>
+                                        <th class="p-3 w-1/5 text-gray-700 font-semibold">Your Answer</th>
+                                        <th class="p-3 w-1/5 text-gray-700 font-semibold">Correct Answer</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${rows}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                `;
+            };
+
+            detailedHtml += generateUITable('Activity 1: Reading Comprehension', scores.act1);
+            detailedHtml += generateUITable('Activity 2: Vocabulary', scores.act2);
+            detailedHtml += generateUITable('Activity 3: Grammar', scores.act3);
+            detailedHtml += generateUITable('Activity 4: TOEFL Famous Firsts', scores.act4);
+
+            document.getElementById('detailed-results-ui').innerHTML = detailedHtml;
+
+            nextStep(5);
+            renderChart();
+        }
+
+        function renderChart() {
+            const ctx = document.getElementById('resultsChart').getContext('2d');
+            
+            if(chartInstance) chartInstance.destroy();
+
+            chartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Act 1 (Reading)', 'Act 2 (Vocab)', 'Act 3 (Grammar)', 'Act 4 (TOEFL)'],
+                    datasets: [{
+                        label: 'Correct Answers',
+                        data: [
+                            scores.act1.correct,
+                            scores.act2.correct,
+                            scores.act3.correct,
+                            scores.act4.correct
+                        ],
+                        backgroundColor: [
+                            'rgba(99, 102, 241, 0.7)',
+                            'rgba(16, 185, 129, 0.7)',
+                            'rgba(245, 158, 11, 0.7)',
+                            'rgba(236, 72, 153, 0.7)'
+                        ],
+                        borderColor: [
+                            'rgb(79, 70, 229)',
+                            'rgb(5, 150, 105)',
+                            'rgb(217, 119, 6)',
+                            'rgb(219, 39, 119)'
+                        ],
+                        borderWidth: 1,
+                        borderRadius: 4
+                    },
+                    {
+                        label: 'Total Questions',
+                        data: [
+                            scores.act1.total,
+                            scores.act2.total,
+                            scores.act3.total,
+                            scores.act4.total
+                        ],
+                        backgroundColor: 'rgba(209, 213, 219, 0.4)',
+                        borderColor: 'rgb(156, 163, 175)',
+                        borderWidth: 1,
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: { beginAtZero: true, max: 20 }
+                    },
+                    animation: {
+                        onComplete: function() {
+                            // Save chart as base64 image for the PDF
+                            pdfChartBase64 = document.getElementById('resultsChart').toDataURL('image/png');
+                        }
+                    }
+                }
+            });
+        }
+
+        // PDF Generation Logic
+        function generatePDF() {
+            const btn = document.getElementById('btn-download-pdf');
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-3"></i> Generating...`;
+            
+            // Build the HTML for PDF
+            const name = document.getElementById('student-name').value || "Student";
+            const date = document.getElementById('student-date').value || "N/A";
+            
+            let totalCorrect = scores.act1.correct + scores.act2.correct + scores.act3.correct + scores.act4.correct;
+            let totalQuestions = scores.act1.total + scores.act2.total + scores.act3.total + scores.act4.total;
+            let percentage = Math.round((totalCorrect / totalQuestions) * 100);
+
+            let pdfHtml = `
+                <div style="font-family: 'Inter', Helvetica, sans-serif; max-width: 800px; margin: 0 auto; color: #333;">
+                    <!-- Bright Header Banner -->
+                    <div style="background: linear-gradient(135deg, #FF4081, #7C4DFF); color: white; padding: 20px; border-radius: 10px; text-align: center; margin-bottom: 20px;">
+                        <h2 style="margin: 0 0 10px 0; font-size: 20px;">📱 Send PDF results by WhatsApp to Mr. Rocha to get credit: <strong>33-3497-1997</strong></h2>
+                    </div>
+
+                    <!-- Title Block -->
+                    <div style="text-align: center; margin-bottom: 30px;">
+                        <h1 style="color: #303f9f; font-size: 28px; margin: 0;">Mr. Rocha’s English Class</h1>
+                        <p style="color: #5c6bc0; font-size: 16px; margin: 5px 0;">Unit 12 Activity 3: Toward B2</p>
+                    </div>
+
+                    <!-- Student Info & Score -->
+                    <div style="display: flex; justify-content: space-between; align-items: center; background: #f5f7fa; padding: 20px; border-radius: 10px; border-left: 5px solid #00E676; margin-bottom: 30px;">
+                        <div>
+                            <p style="margin: 0 0 5px 0; font-size: 16px;"><strong>Student:</strong> ${name}</p>
+                            <p style="margin: 0; font-size: 16px;"><strong>Date:</strong> ${date}</p>
+                        </div>
+                        <div style="text-align: right;">
+                            <p style="margin: 0; font-size: 14px; color: #666;">Final Score</p>
+                            <p style="margin: 0; font-size: 36px; font-weight: bold; color: ${percentage >= 70 ? '#00E676' : '#FF1744'};">${percentage}%</p>
+                        </div>
+                    </div>
+
+                    <!-- Chart Image -->
+                    <div style="text-align: center; margin-bottom: 40px;">
+                        <h3 style="color: #333; border-bottom: 2px solid #eee; padding-bottom: 5px;">Performance Overview</h3>
+                        <img src="${pdfChartBase64}" style="max-width: 100%; height: auto; margin-top: 10px;" />
+                    </div>
+
+                    <!-- Detailed Results -->
+                    <h2 style="background: #e8eaf6; padding: 10px; border-radius: 5px; color: #3f51b5;">Detailed Responses</h2>
+            `;
+
+            // Function to generate tables for activities
+            const generateTable = (title, actData) => {
+                let tableRows = actData.answers.map((ans, i) => `
+                    <tr>
+                        <td style="padding: 8px; border-bottom: 1px solid #eee;">${ans.q.replace(/\[[A-D]\]/g, '')}</td>
+                        <td style="padding: 8px; border-bottom: 1px solid #eee; color: ${ans.user === ans.correct ? 'green' : 'red'};"><strong>${ans.user}</strong></td>
+                        <td style="padding: 8px; border-bottom: 1px solid #eee; color: green;">${ans.correct}</td>
+                    </tr>
+                `).join('');
+
+                return `
+                    <div style="margin-bottom: 30px;">
+                        <h3 style="color: #00838f; margin-bottom: 10px;">${title} (${actData.correct}/${actData.total})</h3>
+                        <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+                            <thead>
+                                <tr style="background: #f5f5f5; text-align: left;">
+                                    <th style="padding: 8px; width: 60%;">Question/Context</th>
+                                    <th style="padding: 8px; width: 20%;">Your Answer</th>
+                                    <th style="padding: 8px; width: 20%;">Correct Answer</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${tableRows}
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+            };
+
+            pdfHtml += generateTable('Activity 1: Reading Comprehension', scores.act1);
+            pdfHtml += generateTable('Activity 2: Vocabulary', scores.act2);
+            pdfHtml += generateTable('Activity 3: Grammar', scores.act3);
+            pdfHtml += generateTable('Activity 4: TOEFL Famous Firsts', scores.act4);
+
+            pdfHtml += `
+                <div style="text-align: center; margin-top: 50px; padding-top: 20px; border-top: 1px solid #ddd; font-size: 12px; color: #888;">
+                    Generated on ${new Date().toLocaleString()}
+                </div>
+            </div>`;
+
+            // Insert HTML into hidden container
+            const pdfContainer = document.getElementById('pdf-content');
+            pdfContainer.innerHTML = pdfHtml;
+
+            // Use html2pdf
+            const element = document.getElementById('pdf-content');
+            const opt = {
+                margin:       10,
+                filename:     `Mr_Rocha_Unit12_${name.replace(/\s+/g, '_')}.pdf`,
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { scale: 2, useCORS: true },
+                jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+
+            // Needs a slight timeout to ensure container is fully rendered in DOM (even if hidden)
+            document.getElementById('pdf-wrapper').style.display = 'block';
+            
+            setTimeout(() => {
+                html2pdf().set(opt).from(element).save().then(() => {
+                    document.getElementById('pdf-wrapper').style.display = 'none';
+                    btn.innerHTML = `<i class="fa-solid fa-file-pdf mr-3 text-2xl"></i> Download PDF Report`;
+                });
+            }, 500);
+        }
+    </script>
+</body>
+</html>
